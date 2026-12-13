@@ -21,6 +21,7 @@ public class SetupCommand implements CommandExecutor {
 
     private void help(Player p) {
         p.sendMessage("§6§lBedwars Kurulum");
+        p.sendMessage("§e/bwsetup generate <harita> §7- OTOMATİK harita üretir (hepsini kendisi ayarlar)");
         p.sendMessage("§e/bwsetup create <harita> <klasör> §7- harita kaydı (klasör sunucu kök dizininde)");
         p.sendMessage("§e/bwsetup edit <harita> §7- şablon dünyayı yükle ve ışınlan (yoksa boş dünya açar)");
         p.sendMessage("§e/bwsetup waiting <harita> §7- bekleme noktası (haritanın içinde, yüksekte bir yer)");
@@ -82,6 +83,10 @@ public class SetupCommand implements CommandExecutor {
             }
             cfg.set(base + "template", args[2]);
             saved(p, "Harita kaydedildi: " + map + " (klasör: " + args[2] + "). Şimdi /bwsetup edit " + map);
+            return true;
+        }
+        if (sub.equals("generate")) {
+            MapGenerator.generate(plugin, p, map);
             return true;
         }
         if (!cfg.contains("maps." + map)) {
