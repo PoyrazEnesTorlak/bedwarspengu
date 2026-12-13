@@ -1,0 +1,18 @@
+name: PenguBedwars
+version: 1.0.0
+main: com.penguscraft.bedwars.PenguBedwars
+api-version: '1.21'
+author: PenguCraft
+description: PenguCraft Bedwars
+commands:
+  bedwars:
+    description: Bedwars menüsünü açar
+    aliases: [bw]
+    usage: /bedwars [solo|double|team|leave]
+  bwsetup:
+    description: Bedwars harita kurulumu
+    usage: /bwsetup <create|edit|waiting|spectator|voidy|team|diamond|emerald|cleargens|save|lobby|info|reload>
+    permission: bedwars.admin
+permissions:
+  bedwars.admin:
+    default: op

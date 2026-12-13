@@ -1,0 +1,33 @@
+PENGUBEDWARS - KURULUM
+======================
+1) JAR DERLEME (bilgisayarında JDK 21 + Maven kurulu olmalı):
+      mvn clean package
+   Çıkan dosya: target/PenguBedwars.jar -> sunucunun plugins/ klasörüne at.
+   (Maven kurmak istemezsen: projeyi GitHub'a yükle, Actions sekmesinde "Build" çalışır,
+    PenguBedwars.jar "Artifacts" bölümünden iner.)
+
+2) SUNUCU: Purpur 1.21.x, Java 21. Sunucuyu aç, plugin yüklenir.
+
+3) HARİTA KURULUMU (OP olarak):
+   /bwsetup lobby                         -> ana lobi (oyun bitince buraya dönülür)
+   /bwsetup create aztec aztec_template   -> harita kaydı
+   /bwsetup edit aztec                    -> şablon dünyaya ışınlanır
+       (klasör yoksa boş dünya açılır; indirdiğin hazır haritayı kullanacaksan
+        klasörünü sunucu ana dizinine "aztec_template" adıyla koy, sonra edit)
+   Haritanın içinde:
+   /bwsetup waiting aztec                 -> bekleme noktası (haritada yüksekte küçük bir platform)
+   /bwsetup spectator aztec               -> izleyici noktası
+   /bwsetup voidy aztec                   -> boşluk seviyesi (haritanın en altından biraz aşağı bir Y'de dur)
+   Her takım için (Solo/Double için 8 takım, Team için en az 4 takım):
+   /bwsetup team aztec red spawn          -> doğma noktası (durduğun yer)
+   /bwsetup team aztec red bed            -> yatağa bakarak yaz
+   /bwsetup team aztec red gen            -> demir/altın jeneratörü (durduğun yer)
+   /bwsetup team aztec red shop           -> eşya market köylüsü
+   /bwsetup team aztec red upgrade        -> takım yükseltme köylüsü
+   Renkler: RED BLUE GREEN YELLOW AQUA WHITE PINK GRAY
+   Ortadaki jeneratörlerde durup: /bwsetup diamond aztec , /bwsetup emerald aztec
+   Bitince: /bwsetup save aztec           -> dünyayı kaydeder ve kapatır (ŞART)
+   Kontrol: /bwsetup info aztec           -> Solo/Double/Team için "HAZIR" yazmalı
+
+4) OYUN: /bedwars -> mod seç. Her oyun için şablon kopyalanıp yeni dünya açılır,
+   oyun bitince dünya silinir. Her harita için istediğin kadar eşzamanlı oyun açılır.

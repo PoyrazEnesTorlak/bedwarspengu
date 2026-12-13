@@ -1,0 +1,7 @@
+server-ip: oyna.penguscraft.com
+min-players: 2
+countdown: 20
+# Ana lobi /bwsetup lobby ile ayarlanır
+main-lobby: ""
+# Haritalar /bwsetup komutlarıyla otomatik doldurulur
+maps: {}
